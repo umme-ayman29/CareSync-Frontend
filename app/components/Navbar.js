@@ -1,15 +1,23 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   function handleLogout() {
     logout();
+    setMenuOpen(false);
     router.push("/");
   }
 
@@ -22,7 +30,17 @@ export default function Navbar() {
         CareSync
       </Link>
 
-      <nav className="nav-links">
+      <button
+        type="button"
+        className="mobile-menu-button"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "×" : "☰"}
+      </button>
+
+      <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
         <Link href="/">Home</Link>
 
         <Link href="/doctors">All Doctors</Link>

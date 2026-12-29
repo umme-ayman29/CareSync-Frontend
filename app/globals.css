@@ -26,13 +26,32 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
+  width: 100%;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at top right, rgba(15, 155, 142, 0.12), transparent 28%),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 a {
@@ -44,23 +63,39 @@ a:hover {
   text-decoration: underline;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
 .page-shell {
-  width: min(1080px, calc(100% - 32px));
+  width: min(1080px, calc(100% - 40px));
   margin: 0 auto;
   padding: 32px 0 64px;
+  flex: 1;
+  min-width: 0;
 }
+
+/* NAVBAR */
 
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.92);
+  gap: 20px;
+  padding: 14px max(24px, calc((100% - 1200px) / 2));
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
+  backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -68,17 +103,19 @@ a:hover {
   align-items: center;
   gap: 10px;
   color: var(--foreground);
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 1.25rem;
   letter-spacing: -0.03em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: linear-gradient(135deg, var(--blue), var(--teal));
   color: white;
   font-weight: 700;
@@ -87,13 +124,17 @@ a:hover {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   font-weight: 600;
 }
 
 .nav-links a {
   color: var(--foreground);
   text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
 }
 
 .nav-button,
@@ -108,7 +149,7 @@ a:hover {
 .nav-button,
 .button-primary {
   background: var(--blue);
-  color: white;
+  color: white !important;
   padding: 10px 16px;
   text-decoration: none;
 }
@@ -119,9 +160,25 @@ a:hover {
   text-decoration: none;
 }
 
+.mobile-menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+  color: var(--foreground);
+  font-size: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HOME AND GENERAL SECTIONS */
+
 .home {
   display: grid;
   gap: 24px;
+  min-width: 0;
 }
 
 .hero,
@@ -143,9 +200,10 @@ a:hover {
 .auth-card h1,
 .dashboard h1 {
   margin: 8px 0 12px;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.12;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .eyebrow {
@@ -174,8 +232,9 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 18px;
+  text-align: center;
 }
 
 .button-secondary {
@@ -189,14 +248,17 @@ a:hover {
   cursor: wait;
 }
 
+/* GRID LAYOUTS */
+
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .feature-grid article {
   padding: 24px;
+  min-width: 0;
 }
 
 .feature-grid h2 {
@@ -210,6 +272,8 @@ a:hover {
   color: var(--muted);
   line-height: 1.5;
 }
+
+/* AUTH AND FORMS */
 
 .auth-card {
   width: min(480px, 100%);
@@ -230,8 +294,11 @@ a:hover {
   font-weight: 650;
 }
 
-.form input {
+.form input,
+.form select,
+.form textarea {
   width: 100%;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 14px;
@@ -240,7 +307,14 @@ a:hover {
   background: #fbfdff;
 }
 
-.form input:focus {
+.form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
   outline: 2px solid rgba(11, 107, 203, 0.25);
   border-color: var(--blue);
 }
@@ -250,6 +324,7 @@ a:hover {
   border-radius: 12px;
   padding: 12px 14px;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .message-error {
@@ -261,6 +336,8 @@ a:hover {
   background: var(--success-bg);
   color: var(--success);
 }
+
+/* PROFILE */
 
 .profile-list {
   display: grid;
@@ -275,6 +352,7 @@ a:hover {
   border-radius: 16px;
   background: #f7fbfd;
   border: 1px solid var(--line);
+  min-width: 0;
 }
 
 .profile-list dt {
@@ -288,21 +366,268 @@ a:hover {
 .profile-list dd {
   color: var(--foreground);
   font-size: 1.05rem;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 800px) {
-  .feature-grid {
-    grid-template-columns: 1fr;
+/* GENERAL RESPONSIVE TABLES */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper,
+.overflow-x-auto {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+/* PREVENT LONG CONTENT FROM BREAKING LAYOUT */
+
+.dashboard,
+.auth-card,
+.hero,
+.feature-grid article,
+.profile-list,
+main {
+  min-width: 0;
+}
+
+pre,
+code {
+  overflow-wrap: anywhere;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .page-shell {
+    width: min(100% - 32px, 760px);
+    padding-top: 24px;
   }
 
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero,
+  .dashboard {
+    padding: 30px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
   .navbar {
-    align-items: flex-start;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
     flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 0 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 9px;
+  }
+
+  .nav-links a:hover {
+    background: #f0f6fc;
+  }
+
+  .nav-links .nav-button {
+    text-align: center;
+    margin-top: 5px;
+  }
+
+  .page-shell {
+    width: calc(100% - 28px);
+    padding: 20px 0 40px;
+  }
+
+  .hero,
+  .dashboard {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .hero h1,
+  .auth-card h1,
+  .dashboard h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature-grid article {
+    padding: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .profile-list div {
+    padding: 12px;
+  }
+
+  table {
+    min-width: 560px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .page-shell {
+    width: calc(100% - 20px);
   }
 
   .hero,
   .dashboard,
   .auth-card {
-    padding: 24px;
+    padding: 18px 14px;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+  }
+}/* FOOTER */
+
+.site-footer {
+  width: 100%;
+  background: #10263f;
+  color: white;
+  margin-top: auto;
+}
+
+.footer-container {
+  width: min(1080px, calc(100% - 40px));
+  margin: auto;
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+}
+
+.footer-brand p {
+  color: #b8c9d9;
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 280px;
+}
+
+.footer-brand .brand {
+  color: white;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-column h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: white;
+}
+
+.footer-column a,
+.footer-column p {
+  color: #b8c9d9;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #344b63;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #b8c9d9;
+  font-size: 0.85rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    padding: 35px 0;
+    gap: 25px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
   }
 }

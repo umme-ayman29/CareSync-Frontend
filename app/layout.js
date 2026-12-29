@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "./components/AuthProvider";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "CareSync",
-  description: "Create a CareSync account, sign in, and view your patient profile.",
+  title: "CareSync | Healthcare Platform",
+  description:
+    "CareSync connects patients with doctors through online appointment booking and healthcare services.",
 };
 
 export default function RootLayout({ children }) {
@@ -27,7 +29,12 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <Navbar />
-          <main className="page-shell">{children}</main>
+
+          <main className="page-shell">
+            {children}
+          </main>
+
+          <Footer />
         </AuthProvider>
       </body>
     </html>
