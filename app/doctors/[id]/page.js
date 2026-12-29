@@ -1,12 +1,12 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiRequest, getStoredToken } from "../../../lib/api";
 import { useAuth } from "../../components/AuthProvider";
 
-export default function DoctorDetailsPage() {
+function DoctorDetailsContent() {
     const { id } = useParams();
     const router = useRouter();
     const { user } = useAuth();
@@ -95,9 +95,11 @@ export default function DoctorDetailsPage() {
     }
 
     if (!doctor) {
-        return <div className="p-10 text-center text-red-600">
-            {error || "Doctor not found."}
-        </div>;
+        return (
+            <div className="p-10 text-center text-red-600">
+                {error || "Doctor not found."}
+            </div>
+        );
     }
 
     return (
@@ -213,3 +215,10 @@ export default function DoctorDetailsPage() {
     );
 }
 
+export default function DoctorDetailsPage() {
+    return (
+        <Suspense fallback={<div className="p-10 text-center">Loading doctor page...</div>}>
+            <DoctorDetailsContent />
+        </Suspense>
+    );
+}
