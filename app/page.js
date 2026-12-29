@@ -1,4 +1,13 @@
-﻿import { HeartPulse, Brain, Bone, Baby, ScanFace, Smile, Stethoscope, CalendarDays, ShieldCheck, CheckCircle2, ArrowRight, Users } from "lucide-react";
+﻿import {
+  HeartPulse,
+  Brain,
+  Bone,
+  Baby,
+  ScanFace,
+  Smile,
+  ShieldCheck,
+} from "lucide-react";
+
 const specialties = [
   { icon: HeartPulse, name: "Cardiology", doctors: "12+ Doctors" },
   { icon: Brain, name: "Neurology", doctors: "8+ Doctors" },
@@ -39,7 +48,6 @@ export default function Home() {
       {/* Navbar */}
       <nav className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-
           <a href="/" className="text-2xl font-extrabold text-blue-700">
             Care<span className="text-cyan-500">Sync</span>
           </a>
@@ -59,7 +67,6 @@ export default function Home() {
             >
               Login
             </a>
-
             <a
               href="/register"
               className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-200 transition hover:bg-blue-800"
@@ -67,14 +74,12 @@ export default function Home() {
               Get Started
             </a>
           </div>
-
         </div>
       </nav>
 
       {/* Hero Section */}
       <section className="overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
-
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
               <span className="h-2 w-2 rounded-full bg-green-500"></span>
@@ -98,7 +103,8 @@ export default function Home() {
                 href="#doctors"
                 className="rounded-xl bg-blue-700 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-800"
               >
-                Find a Doctor →              </a>
+                Find a Doctor →
+              </a>
 
               <a
                 href="#about"
@@ -113,12 +119,10 @@ export default function Home() {
                 <h3 className="text-3xl font-extrabold text-blue-700">50+</h3>
                 <p className="mt-1 text-sm text-slate-500">Expert Doctors</p>
               </div>
-
               <div>
                 <h3 className="text-3xl font-extrabold text-blue-700">10k+</h3>
                 <p className="mt-1 text-sm text-slate-500">Happy Patients</p>
               </div>
-
               <div>
                 <h3 className="text-3xl font-extrabold text-blue-700">24/7</h3>
                 <p className="mt-1 text-sm text-slate-500">Online Support</p>
@@ -131,7 +135,6 @@ export default function Home() {
             <div className="absolute h-80 w-80 rounded-full bg-blue-200/50 blur-3xl"></div>
 
             <div className="relative w-full max-w-md rounded-3xl border border-blue-100 bg-white p-8 shadow-2xl shadow-blue-100">
-
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-500">
@@ -141,8 +144,7 @@ export default function Home() {
                     Welcome to CareSync
                   </h3>
                 </div>
-                <div className="rounded-xl bg-blue-100 p-3 text-2xl">
-                  +                </div>
+                <div className="rounded-xl bg-blue-100 p-3 text-2xl">+</div>
               </div>
 
               <div className="mt-8 rounded-2xl bg-blue-700 p-6 text-white">
@@ -154,7 +156,8 @@ export default function Home() {
                   Quality healthcare is just one click away.
                 </p>
                 <div className="mt-5 inline-block rounded-lg bg-white px-4 py-2 text-sm font-bold text-blue-700">
-                  Get Started →                </div>
+                  Get Started →
+                </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4">
@@ -163,7 +166,6 @@ export default function Home() {
                   <h4 className="mt-2 font-bold text-slate-800">Doctors</h4>
                   <p className="text-xs text-slate-500">Find Specialists</p>
                 </div>
-
                 <div className="rounded-xl bg-cyan-50 p-4">
                   <div className="text-2xl">+</div>
                   <h4 className="mt-2 font-bold text-slate-800">Booking</h4>
@@ -184,10 +186,8 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
-
         </div>
       </section>
 
@@ -204,15 +204,13 @@ export default function Home() {
               placeholder="Doctor or specialty"
               className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
             />
-
             <input
               type="text"
               placeholder="Location"
               className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
             />
-
             <a
-              href="#doctors"
+              href="/doctors"
               className="rounded-xl bg-blue-700 px-6 py-3 text-center font-semibold text-white transition hover:bg-blue-800"
             >
               Search Doctors
@@ -254,17 +252,16 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       {/* Specialties */}
       <section id="specialties" className="mx-auto max-w-7xl px-6 py-24">
         <div className="text-center">
           <p className="font-bold uppercase tracking-widest text-blue-700">
             Our Specialties
           </p>
-
           <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
             Healthcare for Every Need
           </h2>
-
           <p className="mx-auto mt-4 max-w-2xl text-slate-500">
             Explore our medical departments and connect with experienced
             healthcare professionals.
@@ -280,14 +277,8 @@ export default function Home() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl transition group-hover:bg-blue-100">
                 <item.icon size={28} strokeWidth={1.8} />
               </div>
-
-              <h3 className="mt-4 font-bold text-slate-800">
-                {item.name}
-              </h3>
-
-              <p className="mt-2 text-xs text-slate-500">
-                {item.doctors}
-              </p>
+              <h3 className="mt-4 font-bold text-slate-800">{item.name}</h3>
+              <p className="mt-2 text-xs text-slate-500">{item.doctors}</p>
             </div>
           ))}
         </div>
@@ -296,17 +287,14 @@ export default function Home() {
       {/* Doctors */}
       <section id="doctors" className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="font-bold uppercase tracking-widest text-blue-700">
                 Meet Our Experts
               </p>
-
               <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
                 Our Featured Doctors
               </h2>
-
               <p className="mt-4 text-slate-500">
                 Experienced professionals dedicated to your wellbeing.
               </p>
@@ -316,7 +304,8 @@ export default function Home() {
               href="/doctors"
               className="font-bold text-blue-700 hover:text-blue-900"
             >
-              View All Doctors +            </a>
+              View All Doctors →
+            </a>
           </div>
 
           <div className="mt-12 grid gap-7 md:grid-cols-3">
@@ -336,22 +325,20 @@ export default function Home() {
                     <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                       {doctor.specialty}
                     </span>
-
                     <span className="text-sm font-bold text-amber-500">
-                      + {doctor.rating}
+                      ★ {doctor.rating}
                     </span>
                   </div>
 
                   <h3 className="mt-4 text-xl font-bold text-slate-900">
                     {doctor.name}
                   </h3>
-
                   <p className="mt-2 text-sm text-slate-500">
                     {doctor.experience}
                   </p>
 
                   <a
-                    href="/login"
+                    href="/doctors"
                     className="mt-6 block rounded-xl border border-blue-700 px-5 py-3 text-center font-semibold text-blue-700 transition hover:bg-blue-700 hover:text-white"
                   >
                     Book Appointment
@@ -360,20 +347,19 @@ export default function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* About */}
-      <section id="about" className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2">
-
+      <section
+        id="about"
+        className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2"
+      >
         <div className="rounded-3xl bg-gradient-to-br from-blue-700 to-cyan-600 p-10 text-white">
           <div className="text-6xl">+</div>
-
           <h3 className="mt-8 text-3xl font-extrabold">
             Healthcare Without Boundaries
           </h3>
-
           <p className="mt-4 leading-8 text-blue-50">
             We believe everyone deserves access to reliable healthcare.
             CareSync brings patients and healthcare professionals together
@@ -385,11 +371,9 @@ export default function Home() {
           <p className="font-bold uppercase tracking-widest text-blue-700">
             About CareSync
           </p>
-
           <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
             Making Healthcare Easier and Smarter
           </h2>
-
           <p className="mt-6 leading-8 text-slate-600">
             CareSync is a digital healthcare platform designed to simplify
             doctor appointments and patient management. Our platform helps
@@ -406,13 +390,13 @@ export default function Home() {
             ].map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700">
-                  +                </span>
+                  ✓
+                </span>
                 <span className="font-medium text-slate-700">{item}</span>
               </div>
             ))}
           </div>
         </div>
-
       </section>
 
       {/* Call To Action */}
@@ -421,29 +405,26 @@ export default function Home() {
           <h2 className="text-3xl font-extrabold md:text-4xl">
             Take the First Step Towards Better Health
           </h2>
-
           <p className="mx-auto mt-5 max-w-2xl leading-7 text-blue-100">
             Create your CareSync account and make managing your healthcare
             easier than ever.
           </p>
-
           <a
             href="/register"
             className="mt-8 inline-block rounded-xl bg-white px-8 py-4 font-bold text-blue-700 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50"
           >
-            Create Your Account +          </a>
+            Create Your Account →
+          </a>
         </div>
       </section>
 
       {/* Footer */}
       <footer id="contact" className="bg-slate-950 text-slate-300">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
-
           <div>
             <h2 className="text-2xl font-extrabold text-white">
               Care<span className="text-cyan-400">Sync</span>
             </h2>
-
             <p className="mt-5 text-sm leading-7 text-slate-400">
               Your trusted digital healthcare partner. Making healthcare
               accessible, convenient, and simple.
@@ -452,7 +433,6 @@ export default function Home() {
 
           <div>
             <h3 className="font-bold text-white">Quick Links</h3>
-
             <div className="mt-5 space-y-3 text-sm">
               <a href="/" className="block hover:text-cyan-400">Home</a>
               <a href="#about" className="block hover:text-cyan-400">About Us</a>
@@ -463,7 +443,6 @@ export default function Home() {
 
           <div>
             <h3 className="font-bold text-white">Our Services</h3>
-
             <div className="mt-5 space-y-3 text-sm">
               <p>Doctor Appointment</p>
               <p>Online Consultation</p>
@@ -474,23 +453,19 @@ export default function Home() {
 
           <div>
             <h3 className="font-bold text-white">Contact Us</h3>
-
             <div className="mt-5 space-y-3 text-sm text-slate-400">
-              <p>+ support@caresync.com</p>
-              <p>+ +880 1700-000000</p>
-              <p>+ Bangladesh</p>
+              <p>support@caresync.com</p>
+              <p>+880 1700-000000</p>
+              <p>Bangladesh</p>
             </div>
           </div>
-
         </div>
 
         <div className="border-t border-slate-800 px-6 py-6 text-center text-sm text-slate-500">
-          + {new Date().getFullYear()} CareSync. All rights reserved.
+          © 2026 CareSync. All rights reserved.
         </div>
       </footer>
 
     </main>
   );
 }
-
-
