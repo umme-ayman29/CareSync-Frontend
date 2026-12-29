@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CareSync – Telehealth Platform
 
-## Getting Started
+CareSync is a modern telehealth platform designed to connect patients with doctors and simplify online healthcare services.
 
-First, run the development server:
+## Features
+
+- Responsive Homepage
+- Patient Registration and Login
+- Doctor Registration
+- Browse and Search Doctors
+- Doctor Profiles
+- Online Appointment Booking
+- Patient Dashboard
+- Doctor Dashboard
+- Admin Dashboard
+- Appointment Management
+- Patient Queue Management
+- Prescription Management
+- Doctor Analytics
+- Payment History
+- Demo Payment Interface
+- AI Health Assistant
+
+## Technology Stack
+
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Lucide React
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend Configuration
 
-## Learn More
+The frontend communicates with the CareSync backend.
 
-To learn more about Next.js, take a look at the following resources:
+Default backend URL:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+http://localhost:5000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Important Notes
 
-## Deploy on Vercel
+- Payment processing is simulated for academic demonstration. No real transactions are processed.
+- The AI Health Assistant currently uses simulated responses.
+- A running backend is required for API-dependent features.
+- This application is developed for educational purposes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Information
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Project Name:** CareSync
+
+**Category:** Telehealth and Specialist Care Booking Platform
+
+**Frontend:** Next.js and React
