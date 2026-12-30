@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { AuthProvider } from "./components/AuthProvider";
 import Navbar from "./components/Navbar";
@@ -28,11 +29,11 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
 
-          <main className="page-shell">
-            {children}
-          </main>
+          <main className="page-shell">{children}</main>
 
           <Footer />
         </AuthProvider>
